@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sprawdź swoją polisę</title>
+<title>Ubezpieczenia w UK - przegląd i dopasowanie</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c0a08'/><rect x='3' y='3' width='26' height='26' fill='none' stroke='%23c2a368' stroke-width='1.5'/><path d='M16 10 L21 16 L16 22 L11 16 Z' fill='%23c2a368'/></svg>">
-<meta name="description" content="Większość ludzi w UK ma jakąś polisę i nie wie, co w niej jest. Sprawdźmy Twoją.">
+<meta name="description" content="Masz już ubezpieczenie albo dopiero się nad nim zastanawiasz? Sprawdźmy razem, czy Twoja ochrona odpowiada temu, jak żyjesz dzisiaj.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- ═══════════════════════════════════════════════════════
-     WERSJA OGÓLNA v4 - BEZ DANYCH OSOBOWYCH
-     Jedyna droga kontaktu: formularz. Bez WhatsAppa, bez numeru.
+     WERSJA OGÓLNA v5 - BEZ DANYCH OSOBOWYCH
+     Kontakt wyłącznie przez formularz. Bez WhatsAppa, bez numeru.
 
      DO UZUPEŁNIENIA PRZEZ MONIKĘ:
-     1. Sekcja HISTORIA - prawdziwy, zanonimizowany przypadek
-     2. Sześć konkretów w sekcji "Sprawdź u siebie" - potwierdzenie,
-        że każde zdanie jest zgodne z realiami rynku i produktów
+     1. Sekcja HISTORIA - prawdziwy, zanonimizowany przypadek z kwotą
+     2. Sekcja "Kiedy warto zrobić przegląd" - potwierdzenie, że każde
+        zdanie jest zgodne z realiami produktów, na których pracuje
      3. Linijka "Zwykle oddzwaniam w ciągu jednego dnia roboczego"
      ═══════════════════════════════════════════════════════ -->
 
@@ -71,7 +71,7 @@
   .nav-inner {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 18px 24px;
+    padding: 16px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -113,89 +113,207 @@
   }
   .nav-cta:hover { background: var(--gold); color: var(--bg); }
 
-  /* ─── HERO ─────────────────────────────────────── */
+  /* ─── HERO + FORMULARZ ─────────────────────── */
   .hero {
-    padding: 120px 0 130px;
+    padding: 70px 0 90px;
     position: relative;
     overflow: hidden;
   }
   .hero::before {
     content: '';
     position: absolute;
-    top: -60px; left: 50%;
+    top: -140px; left: 50%;
     transform: translateX(-50%);
-    width: 860px; height: 860px;
-    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 60%);
+    width: 1000px; height: 900px;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 62%);
     pointer-events: none;
   }
-  .hero-inner {
+  .hero-grid {
     position: relative;
     z-index: 1;
-    text-align: center;
-    max-width: 800px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 24px;
-  }
-
-  .hero-mark {
-    width: 52px; height: 52px;
-    margin: 0 auto 36px;
-    border: 1px solid var(--gold);
-    border-radius: 2px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 60px;
     align-items: center;
-    justify-content: center;
-    color: var(--gold);
-    font-size: 13px;
   }
 
   .hero h1 {
     font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(38px, 6.4vw, 66px);
-    line-height: 1.08;
+    font-size: clamp(38px, 5.2vw, 60px);
+    line-height: 1.07;
     letter-spacing: -0.5px;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
   .hero h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
 
   .hero-sub {
-    font-size: 18px;
-    line-height: 1.65;
+    font-size: 17px;
+    line-height: 1.68;
     color: var(--text-soft);
-    max-width: 520px;
-    margin: 0 auto 40px;
     font-weight: 300;
+    max-width: 460px;
+  }
+  .hero-sub strong {
+    color: var(--text);
+    font-weight: 500;
   }
 
-  .hero-cta-wrap { display: flex; justify-content: center; }
+  /* ─── FORMULARZ (wspólne style) ────────────── */
+  .form-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 34px 32px;
+    border-radius: 2px;
+  }
+  .form-card h2,
+  .form-card h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 27px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .form-card .form-lead {
+    font-size: 14.5px;
+    color: var(--text-soft);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 26px;
+  }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 17px 36px;
+  .form-row { margin-bottom: 18px; }
+  .form-row label.field-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 9px;
+    font-weight: 600;
+  }
+  .form-row label.field-label .opt {
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-left: 6px;
+  }
+  .form-row input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 15px 16px;
+    font-family: var(--body);
+    font-size: 15px;
+    border-radius: 2px;
+    transition: border-color 0.2s ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-row input:focus { outline: none; border-color: var(--gold); }
+  .form-row input::placeholder { color: var(--text-muted); }
+
+  .opts { display: grid; gap: 9px; }
+  .opt-row { position: relative; }
+  .opt-row input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .opt-row span {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-soft);
+    font-size: 15px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .opt-row span:hover { border-color: var(--gold-deep); color: var(--text); }
+  .opt-row input:checked + span {
+    border-color: var(--gold);
+    background: rgba(194, 163, 104, 0.1);
+    color: var(--gold);
+  }
+  .opt-row input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .chip span {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-soft);
+    font-size: 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .chip span:hover { border-color: var(--gold-deep); color: var(--text); }
+  .chip input:checked + span {
+    border-color: var(--gold);
+    background: rgba(194, 163, 104, 0.1);
+    color: var(--gold);
+  }
+  .chip input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+  .form-submit {
+    width: 100%;
+    margin-top: 10px;
+    padding: 18px;
     background: var(--gold);
     color: var(--bg);
-    text-decoration: none;
+    border: 1px solid var(--gold);
+    font-family: var(--body);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.5px;
     border-radius: 2px;
-    border: 1px solid var(--gold);
     cursor: pointer;
     transition: all 0.25s ease;
-    font-family: var(--body);
   }
-  .btn-primary:hover {
+  .form-submit:hover {
     background: var(--gold-bright);
     border-color: var(--gold-bright);
     transform: translateY(-1px);
     box-shadow: 0 8px 24px rgba(194, 163, 104, 0.25);
   }
 
+  .form-footnote {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 44px 34px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+  }
+  .form-success.visible { display: block; }
+  .form-success h3 {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 29px;
+    margin-bottom: 12px;
+  }
+  .form-success p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+
   /* ─── SECTION SYSTEM ────────────────────────── */
-  .section { padding: 96px 0; }
+  .section { padding: 92px 0; }
   .section-divider { border-top: 1px solid var(--border); }
 
   .eyebrow {
@@ -218,22 +336,22 @@
   }
   h2.section-title em { font-style: italic; color: var(--gold); }
 
-  /* ─── KONKRETY ─────────────────────────────── */
-  .checks {
+  /* ─── KIEDY WARTO ──────────────────────────── */
+  .triggers {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
     margin-top: 40px;
   }
-  .check {
+  .trigger {
     padding: 26px 28px;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left: 2px solid var(--gold-deep);
     transition: border-left-color 0.3s ease;
   }
-  .check:hover { border-left-color: var(--gold); }
-  .check strong {
+  .trigger:hover { border-left-color: var(--gold); }
+  .trigger strong {
     display: block;
     font-family: var(--display);
     color: var(--gold);
@@ -242,13 +360,13 @@
     line-height: 1.2;
     margin-bottom: 8px;
   }
-  .check span {
+  .trigger span {
     font-size: 15.5px;
     color: var(--text-soft);
     line-height: 1.55;
   }
 
-  .after-checks {
+  .after-triggers {
     text-align: center;
     margin-top: 40px;
     font-family: var(--display);
@@ -258,88 +376,95 @@
     line-height: 1.45;
   }
 
-  /* ─── HISTORIA ─────────────────────────────── */
-  .story {
-    max-width: 760px;
-    margin: 0 auto;
-    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    padding: 48px 46px;
-  }
-  .story p {
-    font-family: var(--display);
-    font-size: 21px;
-    line-height: 1.55;
-    color: var(--text);
-    margin-bottom: 18px;
-  }
-  .story p:last-child { margin-bottom: 0; }
-  .story .kicker { color: var(--gold); font-style: italic; }
-
-  .story-placeholder {
-    max-width: 760px;
-    margin: 20px auto 0;
-    border: 1px dashed var(--gold-deep);
-    border-radius: 2px;
-    padding: 24px 28px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-muted);
-  }
-  .story-placeholder b {
-    display: block;
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  /* ─── CHECKLISTA ───────────────────────────── */
-  .checklist {
+  /* ─── HISTORIE KLIENTÓW ────────────────────── */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
     margin-top: 40px;
-    max-width: 760px;
-    margin-left: auto;
-    margin-right: auto;
+  }
+  .case {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    padding: 48px 44px;
     border-radius: 2px;
+    padding: 32px 30px;
   }
-  .checklist ol { list-style: none; counter-reset: chk; display: grid; gap: 22px; }
-  .checklist ol li {
-    counter-increment: chk;
-    padding-left: 46px;
-    position: relative;
-    font-size: 16.5px;
-    line-height: 1.55;
-    color: var(--text-soft);
+  .case-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
   }
-  .checklist ol li::before {
-    content: counter(chk);
-    position: absolute;
-    left: 0; top: -2px;
-    width: 28px; height: 28px;
-    border: 1px solid var(--gold-deep);
+  .case-initial {
+    width: 44px; height: 44px;
+    border: 1px solid var(--gold);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--display);
     font-style: italic;
-    font-size: 15px;
+    font-size: 20px;
     color: var(--gold);
+    flex-shrink: 0;
   }
-  .checklist-note {
-    margin-top: 34px;
-    padding-top: 26px;
-    border-top: 1px solid var(--border);
+  .case-who {
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .case h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .case p {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+  }
+  .case .case-q {
     font-family: var(--display);
     font-style: italic;
-    font-size: 20px;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--gold);
+    margin-bottom: 0;
+  }
+
+  /* ─── ZAKRES ───────────────────────────────── */
+  .scope {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 36px;
+  }
+  .scope-item {
+    background: var(--bg);
+    padding: 26px 24px;
+    transition: background 0.3s ease;
+  }
+  .scope-item:hover { background: var(--bg-elevated); }
+  .scope-pl {
+    font-size: 16px;
     color: var(--text);
-    line-height: 1.45;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .scope-en {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold);
   }
 
   /* ─── FAQ ──────────────────────────────────── */
@@ -377,15 +502,15 @@
     font-weight: 300;
   }
 
-  /* ─── FORMULARZ ────────────────────────────── */
+  /* ─── SEKCJA KOŃCOWA Z FORMULARZEM ─────────── */
   .form-section {
-    padding: 96px 0 110px;
+    padding: 92px 0 104px;
     background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 100%);
     border-top: 1px solid var(--border);
   }
-  .form-wrap { max-width: 620px; margin: 0 auto; padding: 0 24px; }
-  .form-intro { text-align: center; margin-bottom: 40px; }
-  .form-intro h2 {
+  .form-section-inner { max-width: 620px; margin: 0 auto; padding: 0 24px; }
+  .form-section .form-intro { text-align: center; margin-bottom: 36px; }
+  .form-section .form-intro h2 {
     font-family: var(--display);
     font-size: clamp(30px, 4.5vw, 42px);
     font-weight: 400;
@@ -393,123 +518,14 @@
     margin-bottom: 14px;
     letter-spacing: -0.3px;
   }
-  .form-intro h2 em { font-style: italic; color: var(--gold); }
-  .form-intro p {
+  .form-section .form-intro h2 em { font-style: italic; color: var(--gold); }
+  .form-section .form-intro p {
     font-size: 16px;
     color: var(--text-soft);
     font-weight: 300;
     line-height: 1.7;
   }
-
-  .contact-form {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    padding: 40px 36px;
-    border-radius: 2px;
-  }
-  .form-row { margin-bottom: 24px; }
-  .form-row label {
-    display: block;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .form-row label .opt {
-    color: var(--text-muted);
-    font-weight: 400;
-    letter-spacing: 1px;
-    margin-left: 6px;
-  }
-  .form-row input {
-    width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 15px 16px;
-    font-family: var(--body);
-    font-size: 15px;
-    border-radius: 2px;
-    transition: border-color 0.2s ease;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  .form-row input:focus { outline: none; border-color: var(--gold); }
-  .form-row input::placeholder { color: var(--text-muted); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { position: relative; }
-  .chip input { position: absolute; opacity: 0; width: 0; height: 0; }
-  .chip span {
-    display: inline-block;
-    padding: 11px 18px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text-soft);
-    font-size: 14px;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    user-select: none;
-  }
-  .chip span:hover { border-color: var(--gold-deep); color: var(--text); }
-  .chip input:checked + span {
-    border-color: var(--gold);
-    background: rgba(194, 163, 104, 0.1);
-    color: var(--gold);
-  }
-  .chip input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: 2px; }
-
-  .form-submit {
-    width: 100%;
-    margin-top: 16px;
-    padding: 18px;
-    background: var(--gold);
-    color: var(--bg);
-    border: 1px solid var(--gold);
-    font-family: var(--body);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-  .form-submit:hover {
-    background: var(--gold-bright);
-    border-color: var(--gold-bright);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(194, 163, 104, 0.25);
-  }
-
-  .form-footnote {
-    text-align: center;
-    margin-top: 18px;
-    font-size: 13px;
-    color: var(--text-muted);
-    letter-spacing: 0.3px;
-  }
-
-  .form-success {
-    display: none;
-    text-align: center;
-    padding: 48px 40px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--gold);
-    border-radius: 2px;
-  }
-  .form-success.visible { display: block; }
-  .form-success h3 {
-    font-family: var(--display);
-    font-style: italic;
-    color: var(--gold);
-    font-size: 30px;
-    margin-bottom: 14px;
-  }
-  .form-success p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+  .form-section .form-card { padding: 40px 36px; }
 
   /* ─── FOOTER ───────────────────────────────── */
   footer {
@@ -552,34 +568,36 @@
 
   /* ─── ANIMACJE ─────────────────────────────── */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0; transform: translateY(22px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .hero-inner > * { animation: fadeUp 0.7s ease both; }
-  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
-  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
-  .hero-inner > *:nth-child(3) { animation-delay: 0.25s; }
-  .hero-inner > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero-copy { animation: fadeUp 0.7s ease both; animation-delay: 0.05s; }
+  .hero-form { animation: fadeUp 0.7s ease both; animation-delay: 0.2s; }
 
   /* ─── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 980px) {
+    .hero { padding: 48px 0 70px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero-copy { text-align: center; }
+    .hero-sub { margin: 0 auto; }
+  }
+
   @media (max-width: 900px) {
-    .checks { grid-template-columns: 1fr; }
-    .checklist { padding: 34px 26px; }
-    .story { padding: 34px 26px; }
-    .story p { font-size: 19px; }
-    .section { padding: 68px 0; }
-    .form-section { padding: 68px 0 80px; }
-    .contact-form { padding: 30px 22px; }
-    .after-checks { font-size: 20px; }
+    .triggers { grid-template-columns: 1fr; }
+    .scope { grid-template-columns: 1fr; }
+    .cases { grid-template-columns: 1fr; }
+    .case { padding: 26px 22px; }
+    .case h3 { font-size: 23px; }
+    .section { padding: 66px 0; }
+    .form-section { padding: 66px 0 76px; }
+    .form-card { padding: 28px 22px; }
+    .form-section .form-card { padding: 30px 22px; }
+    .after-triggers { font-size: 20px; }
 
     .sticky-bar { display: block; }
     body { padding-bottom: 84px; }
     .nav-cta { padding: 10px 16px; font-size: 12px; }
     .brand { font-size: 18px; }
-  }
-
-  @media (max-width: 480px) {
-    .hero { padding: 72px 0 84px; }
   }
 </style>
 </head>
@@ -589,116 +607,209 @@
 <nav id="navbar">
   <div class="nav-inner">
     <a href="#" class="brand">
-      Sprawdź swoją polisę
-      <span class="brand-sub">Ubezpieczenia w UK</span>
+      Ubezpieczenia w UK
+      <span class="brand-sub">Przegląd i dopasowanie</span>
     </a>
-    <a href="#kontakt" class="nav-cta">Zostaw kontakt</a>
+    <a href="#kontakt" class="nav-cta">Umów rozmowę</a>
   </div>
 </nav>
 
-<!-- ═══ HERO ═══ -->
+<!-- ═══ HERO + FORMULARZ ═══ -->
 <section class="hero">
-  <div class="hero-inner">
-    <div class="hero-mark">◆</div>
+  <div class="hero-grid">
 
-    <h1>Masz polisę. Wiesz, <em>co z niej realnie dostaniesz</em>?</h1>
-
-    <p class="hero-sub">
-      Większość ludzi w UK ma jakieś ubezpieczenie i nie wie, co w nim jest. Sprawdźmy Twoje.
-    </p>
-
-    <div class="hero-cta-wrap">
-      <a href="#kontakt" class="btn-primary">Sprawdź swoją sytuację</a>
+    <div class="hero-copy">
+      <h1>Twoje życie się zmienia.<br><em>A Twoje ubezpieczenie?</em></h1>
+      <p class="hero-sub">
+        Nowa praca, zakup domu, narodziny dziecka, zmiana zarobków. Twoje potrzeby zmieniają się z roku na rok. <strong>Sprawdźmy, czy Twoja ochrona nadal do nich pasuje.</strong>
+      </p>
     </div>
+
+    <div class="hero-form">
+      <div class="form-card">
+        <h2>Porozmawiajmy o Twoim ubezpieczeniu</h2>
+        <p class="form-lead">Zostaw kontakt, oddzwonię i przejdziemy przez to razem.</p>
+
+        <!-- FORMSPREE: podmień endpoint, jeśli ma iść na inną skrzynkę -->
+        <form class="contact-form" action="https://formspree.io/f/xzdwzyvy" method="POST">
+          <input type="hidden" name="formularz" value="Góra strony">
+
+          <div class="form-row">
+            <div class="opts">
+              <label class="opt-row">
+                <input type="radio" name="sytuacja" value="Nie mam jeszcze ubezpieczenia" required>
+                <span>Nie mam jeszcze ubezpieczenia</span>
+              </label>
+              <label class="opt-row">
+                <input type="radio" name="sytuacja" value="Mam polisę i chcę ją sprawdzić">
+                <span>Mam polisę i chcę ją sprawdzić</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label" for="name-top">Imię</label>
+            <input type="text" id="name-top" name="imie" required>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label" for="phone-top">Numer telefonu</label>
+            <input type="tel" id="phone-top" name="telefon" required>
+          </div>
+
+          <button type="submit" class="form-submit">Poproś o telefon</button>
+        </form>
+
+        <p class="form-footnote">Rozmowa bez zobowiązań. Zwykle oddzwaniam w ciągu jednego dnia roboczego.</p>
+      </div>
+
+      <div class="form-success">
+        <h3>Dziękuję</h3>
+        <p>Zgłoszenie zostało wysłane. Oddzwonię zwykle w ciągu jednego dnia roboczego.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- ═══ SZEŚĆ KONKRETÓW ═══ -->
-<section class="section section-divider" id="konkrety">
+<!-- ═══ KIEDY WARTO ZROBIĆ PRZEGLĄD ═══ -->
+<section class="section section-divider" id="przeglad">
   <div class="wrap">
     <div class="narrow">
       <span class="eyebrow">Sprawdź u siebie</span>
-      <h2 class="section-title">Czy któreś z tych zdań jest <em>o Tobie</em>?</h2>
+      <h2 class="section-title">Kiedy warto zrobić <em>przegląd ubezpieczenia</em>?</h2>
     </div>
 
-    <div class="checks">
-      <div class="check">
-        <strong>Polisa wzięta przy kredycie?</strong>
-        <span>Sprawdź, czy wypłata pójdzie do banku, czy do Twojej żony.</span>
+    <div class="triggers">
+      <div class="trigger">
+        <strong>Kupiłeś dom albo zmieniłeś kredyt</strong>
+        <span>Sprawdź, czy wypłata pójdzie do banku, czy do Twojej rodziny.</span>
       </div>
-      <div class="check">
-        <strong>Ubezpieczenie z pracy?</strong>
-        <span>Zniknie w dniu, w którym zmienisz pracodawcę.</span>
+      <div class="trigger">
+        <strong>Zmieniłeś pracę</strong>
+        <span>Ubezpieczenie od pracodawcy zniknęło w dniu, w którym odszedłeś.</span>
       </div>
-      <div class="check">
-        <strong>Polisa sprzed ośmiu lat?</strong>
-        <span>Sprawdź, czy suma nadal pokrywa kredyt, który masz dzisiaj.</span>
+      <div class="trigger">
+        <strong>Urodziło Ci się dziecko</strong>
+        <span>Suma ustalona przed dzieckiem rzadko wystarcza po nim.</span>
       </div>
-      <div class="check">
-        <strong>Critical illness?</strong>
-        <span>Sprawdź, czy obejmuje wczesne stadium, czy dopiero zaawansowane.</span>
+      <div class="trigger">
+        <strong>Kupiłeś polisę kilka lat temu</strong>
+        <span>Sprawdź, czy suma nadal pokrywa to, co masz dzisiaj.</span>
       </div>
-      <div class="check">
-        <strong>Income protection?</strong>
-        <span>Sprawdź, po ilu tygodniach zaczyna płacić. Po czterech czy po dwudziestu sześciu.</span>
+      <div class="trigger">
+        <strong>Nie pamiętasz, co obejmuje Twoja polisa</strong>
+        <span>To najczęstszy powód, dla którego ludzie się odzywają.</span>
       </div>
-      <div class="check">
-        <strong>Polisa bez Trustu?</strong>
-        <span>Pieniądze mogą iść miesiącami i trafić nie tam, gdzie chcesz.</span>
+      <div class="trigger">
+        <strong>Nie masz jeszcze żadnego ubezpieczenia</strong>
+        <span>Wtedy zaczynamy od Twojej sytuacji, a nie od produktów.</span>
       </div>
     </div>
 
-    <p class="after-checks">
+    <p class="after-triggers">
       Nie musisz znać odpowiedzi.<br>
       Od tego jest ta rozmowa.
     </p>
   </div>
 </section>
 
-<!-- ═══ HISTORIA ═══ -->
+<!-- ═══ HISTORIE KLIENTÓW ═══ -->
 <section class="section section-divider">
   <div class="wrap">
     <div class="narrow" style="text-align: center;">
       <span class="eyebrow">Z praktyki</span>
-      <h2 class="section-title">Jak to wygląda, <em>kiedy naprawdę się dzieje</em>.</h2>
+      <h2 class="section-title">Prawdziwe historie. <em>Prawdziwe życie</em>.</h2>
     </div>
 
-    <div class="story" style="margin-top: 36px;">
-      <p class="kicker">[miejsce na prawdziwą historię]</p>
-      <p>
-        Jedna sytuacja z praktyki, bez imion i bez szczegółów, po których dałoby się kogoś rozpoznać. Co to był za przypadek, co się okazało po otwarciu dokumentów i jak to się skończyło.
-      </p>
-      <p>
-        Na koniec jedno zdanie o tym, dlaczego ta robota to nie sprzedaż polis, tylko bycie dostępnym wtedy, kiedy komuś realnie się sypie.
-      </p>
+    <div class="cases">
+
+      <div class="case">
+        <div class="case-head">
+          <div class="case-initial">M</div>
+          <div class="case-who">Marek, 52 lata<br>Slough</div>
+        </div>
+        <h3>Płacił za ubezpieczenie, ale nie wiedział, co obejmuje.</h3>
+        <p>
+          Wykupił polisę od poważnych chorób kilkanaście lat wcześniej. Nie pamiętał już, na jaką kwotę był ubezpieczony, w jakiej firmie ani do kiedy obowiązywała jego ochrona.
+        </p>
+        <p class="case-q">Kiedy ostatnio zaglądałeś do dokumentów swojej polisy?</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div class="case-initial">T</div>
+          <div class="case-who">Tomasz, 38 lat<br>Peterborough</div>
+        </div>
+        <h3>Jeden wypadek, wiele konsekwencji.</h3>
+        <p>
+          Doznał kilku złamań i trafił do szpitala. Przy zgłaszaniu roszczenia trzeba było ustalić wszystkie urazy i sprawdzić, co dokładnie obejmuje jego ochrona.
+        </p>
+        <p class="case-q">Wiesz, jakie urazy obejmuje Twoja polisa?</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div class="case-initial">G</div>
+          <div class="case-who">Grażyna, 63 lata<br>Luton</div>
+        </div>
+        <h3>Odkładała decyzję przez kilka lat.</h3>
+        <p>
+          Straciła ochronę kilka lat wcześniej i odkładała temat na później. Wróciła do niego dopiero przed sześćdziesiątką piątką, kiedy wybór możliwości był już znacznie mniejszy.
+        </p>
+        <p class="case-q">Odkładasz rozmowę o ubezpieczeniu na później?</p>
+      </div>
+
+      <div class="case">
+        <div class="case-head">
+          <div class="case-initial">P</div>
+          <div class="case-who">Paweł, 41 lat<br>Reading</div>
+        </div>
+        <h3>Miał ubezpieczenie, ale jego potrzeby się zmieniły.</h3>
+        <p>
+          Ochronę miał od lat, ale w międzyczasie urodziło mu się dziecko. Chciał rozszerzyć zakres o dodatkowe urazy, hospitalizację na terenie Europy i zabezpieczenie dziecka.
+        </p>
+        <p class="case-q">Twoja polisa nadal odpowiada potrzebom Twojej rodziny?</p>
+      </div>
+
     </div>
 
-    <div class="story-placeholder">
-      <b>Do uzupełnienia</b>
-      To jedyne miejsce na stronie, gdzie coś się faktycznie dzieje, więc musi być prawdziwe. Potrzebne trzy elementy: sytuacja klienta, co wyszło po sprawdzeniu polisy, jak się to skończyło. Kwota robi tu największą robotę, jeśli można ją podać. Bez imion, miast i dat.
-    </div>
   </div>
 </section>
 
-<!-- ═══ CHECKLISTA ═══ -->
-<section class="section section-divider" id="checklista">
+<!-- ═══ ZAKRES ═══ -->
+<section class="section section-divider">
   <div class="wrap">
     <div class="narrow" style="text-align: center;">
-      <span class="eyebrow">Checklista</span>
-      <h2 class="section-title">Pięć pytań, na które większość ludzi <em>nie zna odpowiedzi</em>.</h2>
+      <span class="eyebrow">Zakres</span>
+      <h2 class="section-title">Czym się <em>zajmuję</em>.</h2>
     </div>
 
-    <div class="checklist">
-      <ol>
-        <li>Co dokładnie jest objęte ochroną, a co wyłączone?</li>
-        <li>Na jaką kwotę jesteś ubezpieczony i na jak długo?</li>
-        <li>Kiedy i na jakich warunkach następuje wypłata?</li>
-        <li>Kto dostanie pieniądze i czy to na pewno ta osoba, o której myślisz?</li>
-        <li>Czy od zakupu coś się w Twoim życiu zmieniło: dzieci, kredyt, praca?</li>
-      </ol>
-      <p class="checklist-note">
-        Jeśli przy dwóch się zawahałeś, to jest dokładnie to, co razem sprawdzamy.
-      </p>
+    <div class="scope">
+      <div class="scope-item">
+        <div class="scope-pl">Ubezpieczenie na życie</div>
+        <div class="scope-en">Life Insurance</div>
+      </div>
+      <div class="scope-item">
+        <div class="scope-pl">Poważne choroby</div>
+        <div class="scope-en">Critical Illness</div>
+      </div>
+      <div class="scope-item">
+        <div class="scope-pl">Ochrona dochodu</div>
+        <div class="scope-en">Income Protection</div>
+      </div>
+      <div class="scope-item">
+        <div class="scope-pl">Wypadki i szpital</div>
+        <div class="scope-en">Accident &amp; Hospital Cover</div>
+      </div>
+      <div class="scope-item">
+        <div class="scope-pl">Ubezpieczenia dla dzieci</div>
+        <div class="scope-en">Children's Cover</div>
+      </div>
+      <div class="scope-item">
+        <div class="scope-pl">Przegląd posiadanych polis</div>
+        <div class="scope-en">Policy Review</div>
+      </div>
     </div>
   </div>
 </section>
@@ -740,74 +851,72 @@
   </div>
 </section>
 
-<!-- ═══ FORMULARZ ═══ -->
+<!-- ═══ FORMULARZ KOŃCOWY ═══ -->
 <section class="form-section" id="kontakt">
-  <div class="form-wrap">
+  <div class="form-section-inner">
     <div class="form-intro">
-      <h2>Zostaw kontakt. <em>Oddzwonię</em> i sprawdzimy Twoją polisę.</h2>
+      <h2>Zostaw kontakt. <em>Oddzwonię</em> i przejdziemy przez to razem.</h2>
       <p>Bez zobowiązań. Jedna rozmowa i wiesz, na czym stoisz.</p>
     </div>
 
-    <!-- FORMSPREE: podmień endpoint, jeśli ma iść na inną skrzynkę -->
-    <form id="contactForm" class="contact-form" action="https://formspree.io/f/xzdwzyvy" method="POST">
+    <div class="form-card">
+      <form class="contact-form" action="https://formspree.io/f/xzdwzyvy" method="POST">
+        <input type="hidden" name="formularz" value="Dół strony">
 
-      <div class="form-row">
-        <label for="name">Imię</label>
-        <input type="text" id="name" name="name" required>
-      </div>
-
-      <div class="form-row">
-        <label for="phone">Telefon</label>
-        <input type="tel" id="phone" name="phone" required>
-      </div>
-
-      <div class="form-row">
-        <label>Co chcesz sprawdzić?</label>
-        <div class="chips">
-          <label class="chip">
-            <input type="radio" name="sytuacja" value="Mam polisę" required>
-            <span>Mam polisę</span>
-          </label>
-          <label class="chip">
-            <input type="radio" name="sytuacja" value="Nie mam jeszcze">
-            <span>Nie mam jeszcze</span>
-          </label>
-          <label class="chip">
-            <input type="radio" name="sytuacja" value="Nie wiem, od czego zacząć">
-            <span>Nie wiem, od czego zacząć</span>
-          </label>
+        <div class="form-row">
+          <label class="field-label">Twoja sytuacja</label>
+          <div class="opts">
+            <label class="opt-row">
+              <input type="radio" name="sytuacja" value="Nie mam jeszcze ubezpieczenia" required>
+              <span>Nie mam jeszcze ubezpieczenia</span>
+            </label>
+            <label class="opt-row">
+              <input type="radio" name="sytuacja" value="Mam polisę i chcę ją sprawdzić">
+              <span>Mam polisę i chcę ją sprawdzić</span>
+            </label>
+          </div>
         </div>
-      </div>
 
-      <div class="form-row">
-        <label>Kiedy najlepiej zadzwonić?</label>
-        <div class="chips">
-          <label class="chip">
-            <input type="radio" name="pora" value="Rano" required>
-            <span>Rano</span>
-          </label>
-          <label class="chip">
-            <input type="radio" name="pora" value="Po południu">
-            <span>Po południu</span>
-          </label>
-          <label class="chip">
-            <input type="radio" name="pora" value="Wieczorem">
-            <span>Wieczorem</span>
-          </label>
+        <div class="form-row">
+          <label class="field-label" for="name-bottom">Imię</label>
+          <input type="text" id="name-bottom" name="imie" required>
         </div>
-      </div>
 
-      <div class="form-row">
-        <label for="polecenie">Od kogo masz ten link? <span class="opt">(opcjonalnie)</span></label>
-        <input type="text" id="polecenie" name="polecenie" placeholder="np. Anna Kowalska">
-      </div>
+        <div class="form-row">
+          <label class="field-label" for="phone-bottom">Numer telefonu</label>
+          <input type="tel" id="phone-bottom" name="telefon" required>
+        </div>
 
-      <button type="submit" class="form-submit">Poproś o telefon</button>
-    </form>
+        <div class="form-row">
+          <label class="field-label">Kiedy najlepiej zadzwonić? <span class="opt">(opcjonalnie)</span></label>
+          <div class="chips">
+            <label class="chip">
+              <input type="radio" name="pora" value="Rano">
+              <span>Rano</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="pora" value="Po południu">
+              <span>Po południu</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="pora" value="Wieczorem">
+              <span>Wieczorem</span>
+            </label>
+          </div>
+        </div>
 
-    <p class="form-footnote" id="formFootnote">Zwykle oddzwaniam w ciągu jednego dnia roboczego.</p>
+        <div class="form-row">
+          <label class="field-label" for="polecenie">Od kogo masz ten link? <span class="opt">(opcjonalnie)</span></label>
+          <input type="text" id="polecenie" name="polecenie" placeholder="np. Anna Kowalska">
+        </div>
 
-    <div id="formSuccess" class="form-success">
+        <button type="submit" class="form-submit">Poproś o telefon</button>
+      </form>
+
+      <p class="form-footnote">Rozmowa bez zobowiązań. Zwykle oddzwaniam w ciągu jednego dnia roboczego.</p>
+    </div>
+
+    <div class="form-success">
       <h3>Dziękuję</h3>
       <p>Zgłoszenie zostało wysłane. Oddzwonię w wybranej porze, zwykle w ciągu jednego dnia roboczego.</p>
     </div>
@@ -816,7 +925,7 @@
 
 <!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="footer-brand">Sprawdź swoją polisę</div>
+  <div class="footer-brand">Ubezpieczenia w UK</div>
   <div class="footer-meta">Informacje ogólne · United Kingdom</div>
 </footer>
 
@@ -830,32 +939,35 @@
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
   });
 
-  const form = document.getElementById('contactForm');
-  const successBox = document.getElementById('formSuccess');
-  const footnote = document.getElementById('formFootnote');
+  document.querySelectorAll('form.contact-form').forEach(form => {
+    const card = form.closest('.form-card');
+    const wrapper = card.parentElement;
+    const successBox = wrapper.querySelector('.form-success');
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const formData = new FormData(form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
 
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      });
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
 
-      if (response.ok) {
-        form.style.display = 'none';
-        footnote.style.display = 'none';
-        successBox.classList.add('visible');
-        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
+        if (response.ok) {
+          card.style.display = 'none';
+          if (successBox) {
+            successBox.classList.add('visible');
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else {
+          alert('Coś poszło nie tak przy wysyłaniu. Spróbuj jeszcze raz za chwilę.');
+        }
+      } catch (err) {
         alert('Coś poszło nie tak przy wysyłaniu. Spróbuj jeszcze raz za chwilę.');
       }
-    } catch (err) {
-      alert('Coś poszło nie tak przy wysyłaniu. Spróbuj jeszcze raz za chwilę.');
-    }
+    });
   });
 </script>
 
